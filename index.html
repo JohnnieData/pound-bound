@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Pound Bound: Classic Physique Height to Weigth Precision Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="icon" href="favicon-poundbound.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32">
+
+  <!-- Strict, self-only CSP (no inline, no external) -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self';
+    style-src 'self';
+    img-src 'self' data:;
+    connect-src 'self';
+    base-uri 'none';
+    form-action 'none';
+    frame-ancestors 'none';
+    upgrade-insecure-requests
+  ">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <div class="wrap">
+    <header>
+      <h1 id="title">
+        <span class="brand">Pound Bound</span>
+      </h1>
+      <p class="lead" id="desc"><b>Classic Physique Height to Weigth Precision Calculator</b></p>
+      <p class="lead" id="desc">Linear or Smooth, shape-preserving (PCHIP-style) curve, that matches the official anchors exactly. All client-side.</p>
+    </header>
+
+    <main id="main" class="card" role="region" aria-labelledby="title" aria-describedby="desc">
+  <form class="controls" onsubmit="return false;">
+  <!-- Metric height (cm) -->
+  <div id="metric-wrap">
+    <label for="height-cm">Height (cm) <span id="range" class="pill"></span></label>
+    <input id="height-cm" name="height-cm" type="number" step="0.01" inputmode="decimal" required aria-describedby="height-help" />
+    <div id="height-help" class="help">Enter a value in range, or use the CBum shortcut.</div>
+  </div>
+
+  <!-- Imperial height (ft + in) -->
+  <div id="imperial-wrap" class="hidden" aria-live="polite">
+    <label>Height (ft/in) <span id="range-imp" class="pill"></span></label>
+    <div class="row" role="group" aria-label="Feet and inches">
+      <input id="height-ft" name="height-ft" type="number" step="1" min="0" inputmode="numeric" aria-label="Feet" placeholder="ft" />
+      <input id="height-in" name="height-in" type="number" step="0.01" min="0" inputmode="decimal" aria-label="Inches" placeholder="in" />
+    </div>
+    <div class="help">Tip: inches can be decimal (e.g., 10.5). We’ll still compute a continuous limit.</div>
+  </div>
+
+  <div>
+    <label for="method">Model</label>
+    <select id="method" name="method" aria-label="Interpolation model">
+      <option value="pchip">Smooth (PCHIP-like)</option>
+      <option value="linear">Linear</option>
+    </select>
+  </div>
+
+  <div class="row" role="group" aria-label="Actions">
+    <button id="compute" class="primary" type="button">Compute</button>
+    <button id="units-switch" type="button" class="switch"
+      role="switch" aria-checked="false"
+      aria-label="Toggle units between Metric (cm/kg) and Imperial (ft/in, lb)">
+      <span class="switch-track" aria-hidden="true">
+        <span class="switch-thumb"></span>
+      </span>
+      <span class="switch-text"><span id="units-current">Metric</span></span>
+    </button>
+
+    <button id="cbum" type="button">CBum (186.0 cm)</button>
+    <button id="copy" type="button">Copy result</button>
+    <button id="download" class="warn" type="button">Export PNG</button>
+    <button id="share" type="button" title="Copy a sharable link with current inputs">Share link</button>
+  </div>
+</form>
+
+  <div id="result" class="result result-card" role="status" aria-live="polite">
+    <div class="result-title">Max Classic Physique Weight</div>
+
+    <div class="result-line">
+      <span>At</span>
+      <span id="result-height" class="result-height">—</span>
+      <span>the athlete can weigh up to and including</span>
+      <span id="result-weight" class="result-number">—</span>
+      <span id="result-unit" class="result-unit">kg</span>
+    </div>
+
+    <div class="result-meta" id="result-meta">Enter a height and press Compute.</div>
+  </div>
+
+  <div class="chart-wrap">
+    <canvas id="chart" role="img" aria-label="Chart of height versus maximum weight"></canvas>
+  </div>
+
+  <section class="note" aria-label="Assumptions and limitations">
+    <strong>Assumptions:</strong> official anchors are correct; curve is monotone; smooth interpolation is desirable.
+    <strong>Limitations:</strong> this is still a model; allometric/other constrained fits may better reflect physiology.
+  </section>
+
+  <footer class="footer" aria-label="Attribution">
+    <span>© 2025 Johnnie — Pound Bound.</span>
+    <span class="sep">•</span>
+    <a href="https://github.com/yourname/pound-bound" rel="noopener">Source</a>
+  </footer>
+</main>
+
+  </div>
+
+  <!-- Load Chart.js (UMD) first, then our module -->
+  <script src="chart.umd.min.js" defer></script>
+  <script type="module" src="app.js" defer></script>
+
+  <noscript><p style="padding:1rem">This app needs JavaScript enabled.</p></noscript>
+</body>
+</html>

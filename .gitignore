@@ -1,0 +1,44 @@
+# --- Project: Pound Bound (static web app + optional Python tooling) ---
+
+# Python-generated files
+python_version/
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv/
+# If you ship a Python app, consider committing uv.lock instead of ignoring it.
+uv.lock
+
+# OS/editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+*.swp
+*.swo
+*.tmp
+
+# IDE / editors
+.vscode/
+.idea/
+*.code-workspace
+
+# Node/bundlers (future-proof; harmless if unused)
+node_modules/
+npm-debug.log*
+yarn.lock
+pnpm-lock.yaml
+dist/
+.cache/
+.tmp/
+
+# Logs
+*.log
+
+# Misc
+coverage/
